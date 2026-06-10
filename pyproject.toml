@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddi-core"
+version = "0.1.0"
+description = "Document Design Intelligence (DDI) — Automated Construction Drawing Analysis Pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "DDI Core Contributors"},
+]
+keywords = [
+    "construction", "drawings", "AEC", "CAD", "DXF",
+    "symbol-detection", "diff", "equipment-list", "vision",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "PyMuPDF>=1.23.0",
+    "ezdxf>=0.18.0",
+    "openpyxl>=3.1.0",
+    "anthropic>=0.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+diff = [
+    "loguru>=0.7.0",
+]
+
+[project.scripts]
+ddi-diff = "ddi_core.diff.diff_engine:main"
+ddi-manifest = "ddi_core.cad.manifest_generator:main"
+ddi-baseline = "ddi_core.baseline.manager:main"
+
+[tool.setuptools.packages.find]
+include = ["ddi_core*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
